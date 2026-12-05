@@ -1,19 +1,18 @@
 // import React from 'react'
-import { fetchphotos,fetchvideos } from "./api/MediaApi"
+// import { fetchGIFs, fetchphotos,fetchvideos } from "./api/MediaApi"
+
+import ResultGrid from "./components/ResultGrid"
+import SearchBar from "./components/SearchBar"
+import Tabs from "./components/Tabs"
 
 const App = () => {
   return (
     <div className="h-screen w-full bg-gray-950 text-white">
-      <button className="bg-green-600 text-gray-950 px-6 py-3 rounded " onClick={async ()=>{
-        const data = await fetchphotos('cat')
+      <SearchBar />
 
-        console.log(data.results)
-      }}>Get photos</button>
-      <button className="bg-green-600 text-gray-950 px-6 py-3 rounded " onClick={async ()=>{
-        const data = await fetchvideos('cat')
+      <Tabs />
 
-        console.log(data)
-      }}>Get videos</button>
+      <ResultGrid />
     </div>
   )
 }

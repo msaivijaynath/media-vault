@@ -21,3 +21,17 @@ export async function fetchvideos(query,page=1,per_page=20){
 
     return res
 }
+export async function fetchGIFs(query, page = 1, per_page = 20) {
+    const res = await axios.get("https://api.giphy.com/v1/gifs/search", {
+        params: {
+            api_key: GIPHY_KEY,
+            q: query,
+            offset: (page - 1) * per_page,
+            limit: per_page,
+            rating: "g"
+        },
+        headers: {},
+    });
+
+    return res;
+}
